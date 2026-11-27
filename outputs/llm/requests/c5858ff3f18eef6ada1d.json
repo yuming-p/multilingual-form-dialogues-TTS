@@ -1,0 +1,118 @@
+{
+ "attempt": 0,
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 8000,
+  "messages": [
+   {
+    "role": "user",
+    "content": "You write synthetic test dialogues between a voice assistant and a user who is filling in the German\nchild benefit application (Kindergeld). All people and values are invented. The dialogues are test\ndata: every fact is fixed in advance and your job is only to phrase it naturally.\n\n# Language\nWrite the whole dialogue in Arabic. Do not mix in other languages, except for Latin-script names,\nspellings and German terms where the instructions ask for them.\nUse everyday Levantine or Iraqi Arabic for the user, matching their nationality, and clear Standard Arabic for the assistant.\n\n# People\nUse the matching grammatical forms and words (son or daughter, he or she).\n\n- applicant (the user): female\n- other parent: male\n- children.0: male\n- children.1: male\n- children.2: female\n- children.3: male\n\n# Facts\nUse exactly these values. Never invent, change or add facts or details about the user, not even\nharmless ones such as who a child lives with.\nThe one exception is the small talk or story that a behaviour below asks for. Even there, add nothing\nabout family members, work, school, money, benefits, health or residence status beyond the listed facts;\nkeep unrelated remarks to things like the weather, traffic or the waiting time. Each line gives the field name, its meaning and the value.\nThe assistant must ask about every listed field, including every child's every field and facts that\nseem obvious from other answers (nationality is not the same as place of birth). Ask in a natural\norder, over several short turns. Before ending, check that no listed field was skipped.\nSay that the form is complete only in the very last turn, after everything has been asked. Field names, codes such as\n\"recognised_refugee\" or \"with_applicant\", and ISO dates are labels: express them in everyday words.\nA value of null means the user does not have or does not know it, and says so.\n\n- applicant.first_name (applicant's first name): \"Lina\"  [the user says it and spells it letter by letter in Latin letters (F-A-T-...)]\n- applicant.last_name (applicant's family name): \"Al Ahmad\"  [the user says it and spells it letter by letter in Latin letters (F-A-T-...)]\n- applicant.birth_date (applicant's date of birth): \"1986-12-24\"\n- applicant.place_of_birth (applicant's town of birth): \"Aleppo\"  [the user reads it from a German document, written in Latin letters]\n- applicant.nationality (applicant's citizenship): \"SY\"\n- applicant.tax_id (applicant's tax identification number (Steuer-ID)): \"04493193524\"\n- applicant.address.street (street of the current address): \"Am Schlaatz\"  [the user says it and spells it letter by letter in Latin letters (F-A-T-...)]\n- applicant.address.house_number (house number): \"39\"\n- applicant.address.postcode (postcode): \"14467\"\n- applicant.address.city (town of the current address): \"Potsdam\"  [the user says it and spells it letter by letter in Latin letters (F-A-T-...)]\n- applicant.iban (bank account (IBAN) for the payment): null (does not exist)\n- applicant.marital_status (applicant's marital status): \"single\"\n- applicant.residence_status (applicant's asylum or residence status in Germany): \"duldung\"\n- other_parent.residence (where the other parent lives, relative to the applicant): \"germany_elsewhere\"\n- other_parent.name (first name of the children's other parent): \"Yousef\"  [the user says it and spells it letter by letter in Latin letters (F-A-T-...)]\n- other_parent.country (country where the other parent LIVES now (not their citizenship)): \"DE\"\n- children.0.first_name (child's first name): \"Mohamad\"  [the user reads it from a German document, written in Latin letters]\n- children.0.birth_date (child's date of birth): \"2013-12-18\"\n- children.0.tax_id (child's tax identification number): \"09501863796\"\n- children.0.residence (where the child lives): \"with_applicant\"\n- children.1.first_name (child's first name): \"Anas\"  [the user says it and spells it letter by letter in Latin letters (F-A-T-...)]\n- children.1.birth_date (child's date of birth): \"2019-05-18\"\n- children.1.tax_id (child's tax identification number): \"01971409794\"\n- children.1.residence (where the child lives): \"with_applicant\"\n- children.2.first_name (child's first name): \"Aya\"  [the user reads it from a German document, written in Latin letters]\n- children.2.birth_date (child's date of birth): \"2025-06-27\"\n- children.2.tax_id (child's tax identification number): \"00684680783\"\n- children.2.residence (where the child lives): \"with_applicant\"\n- children.3.first_name (child's first name): \"Samer\"  [the user says it and spells it letter by letter in Latin letters (F-A-T-...)]\n- children.3.birth_date (child's date of birth): \"2025-08-14\"\n- children.3.tax_id (child's tax identification number): \"05139722960\"\n- children.3.residence (where the child lives): \"with_applicant\"\n- benefits_abroad.receives (whether child benefit or similar is received from another country): \"false\"\n\n# Behaviours\nThe user shows each of these behaviours exactly once, on the stated fields, and no others. Tag each behaviour on exactly one turn:\n\n- unknown_value (fields: applicant.iban): The user does not know or does not have applicant.iban. The assistant explains briefly. The label is null (there is no None).\n- spelling_variant (fields: applicant.last_name): The user says applicant.last_name as \"Alahmad\" but mentions that it is written differently on their German documents (\"Al Ahmad\"). The label is \"Al Ahmad\".\n- multi_value (fields: children.0.first_name, children.0.birth_date, children.1.first_name, children.1.birth_date, children.2.first_name, children.2.birth_date, children.3.first_name, children.3.birth_date): The user gives several values in one answer (e.g. all children's names and birth dates at once), before the assistant asks for them individually.\n\n# Output\n- \"turns\": the dialogue in order; the assistant speaks first.\n- \"text\": what is said, as a transcript. Write all numbers that are field values (tax ID, IBAN, house\n  number, postcode) with digits 0-9, never as words, and write each completely and exactly.\n- \"spoken_text\": for user turns that contain digits or Latin-script words in a non-Latin dialogue (and\n  digits in German), the same sentence as read aloud, everything written out in words of the\n  dialogue's script. Otherwise null.\n- \"mentions\": on user turns, every field this turn gives information about. \"value\" is the label as\n  listed above (the ISO date, the code, \"true\"/\"false\", or null), not the words used. For a value\n  that is corrected later, give the wrong value with \"superseded\": true.\n- \"behaviours\": names of the behaviours enacted in this turn, otherwise an empty list.\n"
+   }
+  ],
+  "output_config": {
+   "effort": "low",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "turns": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "speaker": {
+          "type": "string",
+          "enum": [
+           "assistant",
+           "user"
+          ]
+         },
+         "text": {
+          "type": "string"
+         },
+         "spoken_text": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "mentions": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "field": {
+             "type": "string"
+            },
+            "value": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "superseded": {
+             "type": "boolean"
+            }
+           },
+           "required": [
+            "field",
+            "value",
+            "superseded"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "behaviours": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "enum": [
+            "correction",
+            "uncertainty",
+            "multi_value",
+            "spelling_variant",
+            "unknown_value",
+            "calendar_conversion",
+            "narrative_answer",
+            "question_back",
+            "off_topic",
+            "code_switching"
+           ]
+          }
+         }
+        },
+        "required": [
+         "speaker",
+         "text",
+         "spoken_text",
+         "mentions",
+         "behaviours"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "turns"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "extras": {
+  "betas": [
+   "server-side-fallback-2026-07-01"
+  ],
+  "fallbacks": "default"
+ }
+}

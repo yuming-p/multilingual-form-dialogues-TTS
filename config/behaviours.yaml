@@ -1,0 +1,95 @@
+# Catalogue of conversation behaviours.
+# The generator samples behaviours per dialogue (seeded) and records them as labels,
+# so every "difficulty" in a dialogue is known and can be evaluated per type.
+#
+# applies_to: which field category the behaviour can target
+# requires:   extra condition on the target
+#               value             the field has a value
+#               missing           the field is null (does_not_exist / unknown_to_user)
+#               date              a date field with a value
+#               spelling_variant  a flagged field with a known variant spelling
+#               several_values    two or more fields given at once
+# languages / not_languages: restrict to or exclude dialogue languages
+# instruction: text inserted into the LLM prompt. {right} is ALWAYS the label;
+#              {field}, {wrong}, {spoken}, {solar_hijri} are also filled by the generator
+
+behaviours:
+
+  correction:
+    applies_to: [identity, situational]
+    requires: value
+    instruction: >
+      The user first gives "{wrong}" for {field}, then corrects it to "{right}"
+      a turn or two later. The final label is "{right}".
+
+  uncertainty:
+    applies_to: [identity, situational]
+    requires: value
+    instruction: >
+      The user is unsure about {field} and hesitates before giving "{right}". The final label is "{right}".
+
+  multi_value:
+    applies_to: [identity]
+    requires: several_values
+    instruction: >
+      The user gives several values in one answer (e.g. all children's names and birth dates at once),
+      before the assistant asks for them individually.
+
+  spelling_variant:
+    applies_to: [identity]
+    requires: spelling_variant
+    instruction: >
+      The user says {field} as "{spoken}" but mentions that it is written differently
+      on their German documents ("{right}"). The label is "{right}".
+
+  unknown_value:
+    applies_to: [identity]
+    requires: missing
+    instruction: >
+      The user does not know or does not have {field}.
+      The assistant explains briefly. The label is null (there is no {right}).
+
+  calendar_conversion:
+    applies_to: [identity]
+    requires: date
+    languages: [ps]
+    instruction: >
+      The user gives {field} in the Solar Hijri calendar ("{solar_hijri}").
+      The label is the Gregorian date "{right}".
+
+  narrative_answer:
+    applies_to: [situational]
+    requires: value
+    instruction: >
+      Instead of a short answer, the user tells a short story that contains the information
+      for {field}.
+      The story must agree with "{right}" and with every other fact.
+      The assistant must infer the value "{right}".
+
+  question_back:
+    applies_to: [identity, situational]
+    requires: value
+    instruction: >
+      The user asks a question back before answering {field}.
+      The assistant answers briefly, then the user gives "{right}".
+
+  off_topic:
+    applies_to: [situational]
+    requires: value
+    instruction: >
+      The user briefly talks about something unrelated
+      before returning to {field}.
+
+  code_switching:
+    applies_to: [identity, situational]
+    requires: value
+    not_languages: [de]
+    instruction: >
+      The user uses German administrative words inside their own language
+      (e.g. "Aufenthaltstitel", "Jobcenter", "Familienkasse") when talking about {field}.
+
+# Sampling rules (used by the generator)
+sampling:
+  dialogues_per_language: 20
+  behaviours_per_dialogue: [2, 4]          # min, max
+  min_examples_per_behaviour_per_language: 5   # stratified, so every type can be evaluated

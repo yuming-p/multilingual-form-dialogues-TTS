@@ -1,0 +1,11 @@
+# One entry per dialogue language. Households are drawn per language.
+languages:
+  de:
+    name: German
+    nationalities: [SY, AF, IQ]     # the same groups, speaking German as a second language
+  ar:
+    name: Arabic
+    nationalities: [SY, IQ, stateless]
+  ps:
+    name: Pashto
+    nationalities: [AF]

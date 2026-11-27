@@ -1,0 +1,24 @@
+# Hand-compiled value lists. "doc" is the spelling on German documents, "variants" are other
+# common spellings. Needs native-speaker review.
+given_names:
+  AF:
+    female: [{doc: Fatima, variants: [Fatema]}, {doc: Zarghona, variants: [Zarghuna]}, {doc: Mariam, variants: [Maryam]}, {doc: Shukria, variants: [Shukriya]}, {doc: Palwasha}, {doc: Nasrin, variants: [Nasreen]}]
+    male: [{doc: Mohammad, variants: [Muhammad, Mohammed]}, {doc: Ahmad, variants: [Ahmed]}, {doc: Najibullah, variants: [Najeebullah]}, {doc: Hamid, variants: [Hameed]}, {doc: Wais, variants: [Ways]}, {doc: Samiullah}]
+  SY:
+    female: [{doc: Rania, variants: [Raniya]}, {doc: Hiba, variants: [Heba]}, {doc: Nour, variants: [Noor, Nur]}, {doc: Rasha}, {doc: Lina}, {doc: Aya}]
+    male: [{doc: Mohamad, variants: [Mohammed, Muhammad]}, {doc: Khaled, variants: [Khalid]}, {doc: Yousef, variants: [Youssef, Yusuf]}, {doc: Omar, variants: [Umar]}, {doc: Samer}, {doc: Anas}]
+  IQ:
+    female: [{doc: Zainab, variants: [Zeinab]}, {doc: Noor, variants: [Nour]}, {doc: Sara, variants: [Sarah]}, {doc: Shahad}, {doc: Rusul}, {doc: Tabarak}]
+    male: [{doc: Ali}, {doc: Hussein, variants: [Hussain, Husain]}, {doc: Mustafa, variants: [Mostafa]}, {doc: Haider, variants: [Haidar]}, {doc: Sajjad, variants: [Sajad]}, {doc: Karrar}]
+family_names:
+  AF: [{doc: Ahmadzai}, {doc: Safi}, {doc: Noorzai, variants: [Nurzai]}, {doc: Rahimi, variants: [Rahimy]}, {doc: Stanikzai}, {doc: Wardak}]
+  SY: [{doc: Al Hassan, variants: [Alhasan]}, {doc: Haddad, variants: [Hadad]}, {doc: Khalil, variants: [Khaleel]}, {doc: Darwish, variants: [Darwich]}, {doc: Al Ahmad, variants: [Alahmad]}, {doc: Najjar}]
+  IQ: [{doc: Al-Jubouri, variants: [Aljiburi]}, {doc: Hassan}, {doc: Al-Saadi, variants: [Alsaady]}, {doc: Kareem, variants: [Karim]}, {doc: Abbas}, {doc: Al-Rubaie, variants: [Alrubaye]}]
+places_of_birth:
+  AF: [{doc: Kabul}, {doc: Jalalabad, variants: [Djalalabad]}, {doc: Kandahar, variants: [Qandahar]}, {doc: Khost, variants: [Chost]}, {doc: Kunduz, variants: [Qunduz]}]
+  SY: [{doc: Aleppo, variants: [Halab]}, {doc: Damaskus, variants: [Damascus]}, {doc: Homs, variants: [Hims]}, {doc: Idlib, variants: [Idleb]}, {doc: Daraa, variants: ["Dar'a"]}]
+  IQ: [{doc: Bagdad, variants: [Baghdad]}, {doc: Mossul, variants: [Mosul]}, {doc: Basra, variants: [Basrah]}, {doc: Erbil, variants: [Arbil]}, {doc: Kirkuk}]
+postcodes:       # drawn independently of the street: not real addresses
+  Potsdam: ["14467", "14469", "14471", "14473", "14478", "14480", "14482"]
+  Berlin: ["10115", "10243", "10551", "10967", "12043", "13347", "13585"]
+shelters: ["Gemeinschaftsunterkunft Haus A", "Wohnverbund Nord", "Unterkunft Am Beispielweg"]

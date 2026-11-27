@@ -1,0 +1,13 @@
+# LLM settings for src/generate.py
+models:                    # per dialogue language
+  de: claude-haiku-5-5
+  ar: claude-sonnet-5-5
+  ps: claude-sonnet-5-5
+price_usd_per_million_tokens:
+  claude-haiku-5-5:  {input: 0.10, output: 0.50}    # prompts up to 100K tokens
+  claude-sonnet-5-5: {input: 2.00, output: 10.00}
+effort: low
+thinking_off: [claude-haiku-5-5]   # its thinking used up max_tokens in the first pilot
+max_tokens: 8000           # per call, thinking included
+max_retries_per_dialogue: 2   # only after a failed validation
+budget_usd: 3.00           # total over all runs, tracked in outputs/llm/ledger.jsonl

@@ -1,0 +1,79 @@
+# Field specification – Kindergeld (KG1 + Anlage Kind), simplified for demo
+#
+# category: identity    -> exact values stated by the user (names, numbers, dates)
+#           situational -> values inferred from what the user says
+# metric:   exact    -> extracted value must equal the ground-truth value exactly.
+#                       Ground truth is always the spelling/value as on the German documents.
+#                       Dates in ISO format (YYYY-MM-DD).
+#           category -> one of the listed values
+#           boolean  -> true / false
+# Before any comparison, both values pass the same fixed technical cleanup:
+# trim outer whitespace, Unicode NFC, Eastern Arabic / Persian digits -> 0-9,
+# remove spaces in IBAN and tax ID. For Arabic only, also unify ي/ی and ك/ک
+# (not for Pashto, where the ye forms are different letters).
+# This only removes encoding noise; it does not accept spelling variants.
+#
+# latin_script: true      -> the Latin (document) spelling must enter the dialogue: the user spells it
+#                            or reads it from a document
+# legal_review: [...]     -> values that need legal review
+# Every null label carries a reason:
+#   not_applicable   the question does not arise
+#   does_not_exist   the user does not have such a value
+#   unknown_to_user  a value exists but the user does not know it
+#   never_asked      the dialogue did not reach the field
+#
+# nullable: true          -> value may legitimately be missing (a hard case in itself)
+# spelling_variants: true -> generator may use the spelling_variant behaviour on this field
+#                            (the user says another spelling; the label stays the document spelling)
+#
+# Not in the demo (planned extension): derived labels such as eligible,
+# needs_anlage_ausland, follow_up_needed, computed by rules from the household data.
+
+version: 0.2
+form: kindergeld_kg1
+reference_date: 2026-12-01   # fixed date for all age calculations (never use "today")
+null_reasons: [not_applicable, does_not_exist, unknown_to_user, never_asked]
+
+applicant:
+  first_name:      {description: "applicant's first name", category: identity,    metric: exact, latin_script: true, spelling_variants: true}
+  last_name:       {description: "applicant's family name", category: identity,    metric: exact, latin_script: true, spelling_variants: true, nullable: true}   # many Afghans have no fixed family name
+  birth_date:      {description: "applicant's date of birth", category: identity,    metric: exact, format: date}                                            # as on document; hard cases: solar hijri, 01.01. placeholder
+  place_of_birth:  {description: "applicant's town of birth", category: identity,    metric: exact, latin_script: true, spelling_variants: true}
+  nationality:     {description: "applicant's citizenship", category: identity,    metric: category, values: [AF, SY, IQ, stateless, unclear]}
+  tax_id:          {description: "applicant's tax identification number (Steuer-ID)", category: identity,    metric: exact, format: steuer_id, nullable: true}
+  address:
+    street:        {description: "street of the current address", category: identity,    metric: exact, latin_script: true}
+    house_number:  {description: "house number", category: identity,    metric: exact}
+    postcode:      {description: "postcode", category: identity,    metric: exact}
+    city:          {description: "town of the current address", category: identity,    metric: exact, latin_script: true}
+    care_of:       {description: "c/o line of the address, e.g. a shared shelter", category: identity,    metric: exact, latin_script: true, nullable: true}                            # c/o shelter address
+  iban:            {description: "bank account (IBAN) for the payment", category: identity,    metric: exact, format: iban, nullable: true}
+  marital_status:  {description: "applicant's marital status", category: situational, metric: category, values: [single, married, separated, divorced, widowed]}
+  residence_status:
+    description: "applicant's asylum or residence status in Germany"
+    category: situational
+    metric: category
+    values:
+      - asylum_entitled          # Asylberechtigung, Art. 16a GG
+      - recognised_refugee       # Flüchtlingseigenschaft, § 3 AsylG
+      - subsidiary_protection
+      - asylum_pending           # Aufenthaltsgestattung, procedure ongoing
+      - duldung
+    legal_review: [subsidiary_protection, duldung]
+  recognition_date: {description: "date on which that status was granted", category: situational, metric: exact, format: date, nullable: true}                           # only for recognised statuses
+
+other_parent:
+  name:            {description: "first name of the children's other parent", category: identity,    metric: exact, latin_script: true, spelling_variants: true, nullable: true}
+  residence:       {description: "where the other parent lives, relative to the applicant", category: situational, metric: category, values: [same_household, germany_elsewhere, abroad, unknown, deceased]}
+  country:         {description: "country where the other parent LIVES now (not their citizenship)", category: situational, metric: category, values: [DE, AF, PK, IR, SY, IQ, TR, LB, other], nullable: true}
+
+children:          # list, 1–5 entries; one "Anlage Kind" per child
+  first_name:      {description: "child's first name", category: identity,    metric: exact, latin_script: true, spelling_variants: true}
+  birth_date:      {description: "child's date of birth", category: identity,    metric: exact, format: date}
+  tax_id:          {description: "child's tax identification number", category: identity,    metric: exact, format: steuer_id, nullable: true}
+  residence:       {description: "where the child lives", category: situational, metric: category, values: [with_applicant, with_relatives_germany, abroad]}
+  in_education:    {description: "whether this adult child is in school, training or studies", category: situational, metric: boolean, nullable: true}                         # only asked if child is 18+
+
+benefits_abroad:
+  receives:        {description: "whether child benefit or similar is received from another country", category: situational, metric: boolean}
+  country:         {description: "which country pays that benefit", category: situational, metric: category, values: [AF, PK, IR, SY, IQ, TR, LB, other], nullable: true}

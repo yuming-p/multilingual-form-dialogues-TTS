@@ -1,0 +1,11 @@
+[project]
+name = "multilingual-form-dialogues-TTS"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic==2.14.0",
+    "pytest==9.2.0",
+    "pyyaml==6.0.3",
+]
