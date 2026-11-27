@@ -52,7 +52,18 @@ field spec + value lists ──► household generator ──► households.json
    For names and places in Arabic and Pashto dialogues, the user spells the Latin form or reads it
    from a document. A validator checks each dialogue against its plan; 
 4. **Speech** — `notebooks/omnivoice_tts.ipynb` turns user turns in generated dialogue into voices for German, Arabic and Pashto with [OmniVoice](https://github.com/k2-fsa/OmniVoice) on a Colab GPU, one example per language. The OmniVoice weights are licensed CC-BY-NC (non-commercial). See
-   [Speech prototype](#speech-prototype). Listen to a [German voice sample](outputs/audio/dialogue-german-0001/turn_019.wav); [Arabic voice sample](outputs/audio/dialogue-arabic-0009/turn_033.wav); [Pashto voice sample](outputs/audio/dialogue-pashto-0006/turn_031.wav) (synthetic voices; Arabic and Pashto not yet checked by a speaker).
+   [Speech prototype](#speech-prototype). Listen to an example of generated voice in German, Arabic and Pashto:
+
+
+
+
+https://github.com/user-attachments/assets/e7f5d3d8-c97b-4fa9-b73b-a18da5f8b410
+
+
+
+
+
+ (synthetic voices; Arabic and Pashto not yet checked by a speaker).
 
 German dialogues represent the same groups (from Syria, Afghanistan, Iraq) speaking German as a
 second language. A further language is added through `config/languages.yaml`, its value lists and
