@@ -1,4 +1,4 @@
-# form-dialogue-TTS-testbed
+# multilingual-form-dialogues-TTS
 
 Reproducible synthetic household data, labelled form-filling dialogues and synthetic speech
 for testing multilingual form assistants — German, Arabic and Pashto.
