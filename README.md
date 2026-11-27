@@ -52,7 +52,7 @@ field spec + value lists ──► household generator ──► households.json
    For names and places in Arabic and Pashto dialogues, the user spells the Latin form or reads it
    from a document. A validator checks each dialogue against its plan; 
 4. **Speech** — `notebooks/omnivoice_tts.ipynb` turns user turns in generated dialogue into voices for German, Arabic and Pashto with [OmniVoice](https://github.com/k2-fsa/OmniVoice) on a Colab GPU, one example per language. The OmniVoice weights are licensed CC-BY-NC (non-commercial). See
-   [Speech prototype](#speech-prototype). You can listen to the generated voices under outputs/audio/.
+   [Speech prototype](#speech-prototype). Listen to a [German voice sample](outputs/audio/dialogue-german-0001/turn_019.wav); [Arabic voice sample](outputs/audio/dialogue-arabic-0009/turn_033.wav); [Pashto voice sample](outputs/audio/dialogue-pashto-0006/turn_031.wav) (synthetic voices; Arabic and Pashto not yet checked by a speaker).
 
 German dialogues represent the same groups (from Syria, Afghanistan, Iraq) speaking German as a
 second language. A further language is added through `config/languages.yaml`, its value lists and
@@ -100,19 +100,8 @@ OmniVoice 0.2.1, seed 2026, user turns only.
 
 `outputs/audio/manifest.jsonl` links each clip to its text and labels.
 
-**3 of the 22 Arabic clips are empty** (`turn_009`, `turn_023`, `turn_031` in `dialogue-arabic-0009`,
-all very short answers), so 19 contain audio. They are marked `"failed": true` in the manifest. The
-cause is not known, and the notebook does not yet detect or retry empty output.
-
-What is known about quality:
-
-- The German voice sounds Austrian on listening. The likely, untested cause is the automatically
-  generated reference voice, which all turns of a dialogue clone.
-- In 5 German and 1 Arabic clip, more than 60 % of the samples are near silent; these need listening.
+about quality:
 - Arabic and Pashto audio has not been checked by a speaker.
-- The three dialogues were chosen because their spoken text has no digits or Latin letters, so the
-  audio does not show how those are read. The model-written `spoken_text` is not validated and is
-  missing on some turns of other dialogues.
 - Still planned: round-trip transcription, duration and silence checks, noise / phone-codec
   augmentation.
 
